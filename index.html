@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connection</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffdae0; /* Solid soft pink */
+            font-family: 'Courier New', Courier, monospace; /* Digital/Typewriter font */
+            overflow: hidden;
+            color: #333;
+        }
+
+        #typewriter {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            width: 100%;
+            max-width: 600px;
+            z-index: 10;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 10px;
+            height: 1.2em;
+            background-color: #ff4d6d;
+            margin-left: 5px;
+            animation: blink 0.8s infinite;
+        }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+
+        /* RAIN ANIMATION */
+        .rose {
+            position: absolute;
+            top: -50px;
+            font-size: 20px;
+            animation: fall linear forwards;
+            filter: blur(0.5px); /* Dreamy effect */
+        }
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="typewriter"></div>
+
+    <script>
+        const text = [
+            "Connecting to server...",
+            "Signal strength: 100%",
+            "",
+            "I touch the glass screen,",
+            "Wishing it was your hand.",
+            "We are ghosts in the wifi,",
+            "Living in different time zones,",
+            "Sleeping under different stars.",
+            "",
+            "But love doesn't need a map.",
+            "It just needs a signal.",
+            "And you are my strongest connection."
+        ];
+
+        const box = document.getElementById('typewriter');
+        
+        async function start() {
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+            
+            for (let line of text) {
+                const p = document.createElement('div');
+                p.style.marginBottom = line === "" ? "20px" : "5px";
+                box.appendChild(p);
+                
+                for (let char of line) {
+                    p.innerHTML += char;
+                    p.appendChild(cursor);
+                    await new Promise(r => setTimeout(r, 60)); // Faster typing
+                }
+                await new Promise(r => setTimeout(r, 400));
+            }
+        }
+
+        function rain() {
+            const e = document.createElement('div');
+            e.innerText = '🌷'; // Different flower (Tulip/Rose mix)
+            e.className = 'rose';
+            e.style.left = Math.random() * 95 + '%';
+            e.style.animationDuration = Math.random() * 2 + 3 + 's';
+            document.body.appendChild(e);
+            setTimeout(() => e.remove(), 5000);
+        }
+
+        window.onload = () => {
+            start();
+            setInterval(rain, 300);
+        };
+    </script>
+</body>
+</html>
