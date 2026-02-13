@@ -2,46 +2,135 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Signal</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Distance</title>
     <style>
-        body {
-            margin: 0; background: #fff0f3; color: #333;
-            min-height: 100dvh; display: flex; align-items: center; justify-content: center;
-            font-family: 'Courier New', monospace; overflow: hidden;
+        /* 1. MODERN DESIGN SYSTEM */
+        :root {
+            --bg-pink: #fce4ec; /* Soft aesthetic pink */
+            --text-main: #4a4a4a;
+            --accent: #ff4d6d;
+            --font-serif: 'Georgia', serif;
+            --font-sans: 'Segoe UI', 'Roboto', sans-serif;
         }
-        #box { width: 90%; max-width: 500px; z-index: 5; padding: 20px; }
-        .cursor { background: #ff4d6d; width: 8px; height: 1.2em; display: inline-block; animation: b 0.8s infinite; vertical-align: middle; }
-        @keyframes b { 50% { opacity: 0; } }
-        .petal { position: fixed; top: -5%; font-size: 20px; pointer-events: none; animation: f linear forwards; }
-        @keyframes f { to { transform: translateY(110vh) rotate(180deg); } }
+
+        body {
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: var(--bg-pink);
+            /* Subtle gradient for depth */
+            background: linear-gradient(135deg, #fce4ec 0%, #ffebee 100%);
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* 2. CENTERED CONTENT BOX */
+        .container {
+            width: 100%;
+            max-width: 500px;
+            text-align: left;
+            position: relative;
+        }
+
+        /* Title Styling */
+        h1 {
+            font-family: var(--font-sans);
+            font-weight: 300;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            color: var(--accent);
+            opacity: 0.8;
+        }
+
+        /* Poem Body Styling */
+        #typewriter {
+            font-family: var(--font-serif);
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.8;
+            min-height: 300px; /* Prevents jumping */
+        }
+
+        /* 3. MODERN CURSOR */
+        .cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background-color: var(--accent);
+            margin-left: 3px;
+            vertical-align: middle;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 480px) {
+            #typewriter { font-size: 1.1rem; }
+            h1 { font-size: 0.9rem; }
+        }
     </style>
 </head>
 <body>
-    <div id="box"></div>
+
+    <div class="container">
+        <h1>Distance</h1>
+        <div id="typewriter"></div>
+    </div>
+
     <script>
-        const text = ["SIGNAL STRENGTH", "", "Heartbeat icons on a screen,", "The closest I get to your skin.", "We are ghosts in the wires.", "The lag is a thief,", "Stealing your laughter.", "But I'd take a pixelated you", "Over a world without you."];
-        async function run() {
-            const b = document.getElementById('box');
-            const cur = document.createElement('span'); cur.className = 'cursor';
-            for (let l of text) {
-                const d = document.createElement('div'); d.style.minHeight = "1.5em";
-                b.appendChild(d);
-                for (let c of l) {
-                    d.textContent += c; d.appendChild(cur);
-                    await new Promise(r => setTimeout(r, 50));
+        // 4. THE POEM DATA
+        const lines = [
+            "They say distance is just a test,",
+            "To see how far love can travel.",
+            "But I hate the miles between us.",
+            "",
+            "I look at the map and see a challenge.",
+            "I look at the clock and calculate your time.",
+            "But when I hear your voice,",
+            "The distance disappears.",
+            "",
+            "Wait for me.",
+            "I'm coming home to you soon."
+        ];
+
+        const typingSpeed = 70; // Speed of each character (ms)
+        const lineDelay = 800;  // Pause between lines (ms)
+        const container = document.getElementById('typewriter');
+
+        // 5. THE ENGINE
+        async function runAnimation() {
+            // Create cursor
+            const cursor = document.createElement('span');
+            cursor.className = 'cursor';
+
+            for (let i = 0; i < lines.length; i++) {
+                const lineText = lines[i];
+                const lineDiv = document.createElement('div');
+                container.appendChild(lineDiv);
+
+                // Type character by character
+                for (const char of lineText) {
+                    lineDiv.textContent += char;
+                    lineDiv.appendChild(cursor);
+                    await new Promise(resolve => setTimeout(resolve, typingSpeed));
                 }
-                await new Promise(r => setTimeout(r, 400));
+
+                // Pause at end of line
+                await new Promise(resolve => setTimeout(resolve, lineDelay));
             }
         }
-        function rain() {
-            const p = document.createElement('div'); p.innerHTML = '🌸'; p.className = 'petal';
-            p.style.left = Math.random() * 100 + '%';
-            p.style.animationDuration = (Math.random() * 2 + 3) + 's';
-            document.body.appendChild(p);
-            setTimeout(() => p.remove(), 5000);
-        }
-        window.onload = () => { run(); setInterval(rain, 300); };
+
+        // Start when ready
+        window.onload = runAnimation;
     </script>
 </body>
 </html>
