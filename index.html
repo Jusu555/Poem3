@@ -3,114 +3,45 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Connection</title>
+    <title>Signal</title>
     <style>
         body {
-            margin: 0;
-            padding: 0;
-            min-height: 100dvh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            background-color: #ffdae0;
-            font-family: 'Courier New', Courier, monospace; /* Typewriter font */
-            overflow: hidden;
-            color: #333;
+            margin: 0; background: #fff0f3; color: #333;
+            min-height: 100dvh; display: flex; align-items: center; justify-content: center;
+            font-family: 'Courier New', monospace; overflow: hidden;
         }
-
-        #typewriter {
-            font-size: 1.1rem;
-            line-height: 1.5;
-            width: 90%;
-            max-width: 600px;
-            z-index: 10;
-            white-space: pre-wrap;
-            word-wrap: break-word;
-            padding: 20px;
-        }
-
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            height: 1em;
-            background-color: #ff4d6d;
-            margin-left: 2px;
-            animation: blink 0.8s infinite;
-            vertical-align: text-bottom;
-        }
-        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
-
-        .flower {
-            position: fixed;
-            top: -50px;
-            font-size: 20px;
-            pointer-events: none;
-            animation: fall linear forwards;
-            filter: blur(0.5px);
-        }
-        @keyframes fall {
-            to { transform: translateY(110vh); }
-        }
-
-        @media (max-width: 480px) {
-            #typewriter { font-size: 0.95rem; }
-        }
+        #box { width: 90%; max-width: 500px; z-index: 5; padding: 20px; }
+        .cursor { background: #ff4d6d; width: 8px; height: 1.2em; display: inline-block; animation: b 0.8s infinite; vertical-align: middle; }
+        @keyframes b { 50% { opacity: 0; } }
+        .petal { position: fixed; top: -5%; font-size: 20px; pointer-events: none; animation: f linear forwards; }
+        @keyframes f { to { transform: translateY(110vh) rotate(180deg); } }
     </style>
 </head>
 <body>
-
-    <div id="typewriter"></div>
-
+    <div id="box"></div>
     <script>
-        const text = [
-            "Connecting to server...",
-            "Signal strength: 100%",
-            "",
-            "I touch the glass screen,",
-            "Wishing it was your hand.",
-            "We are ghosts in the wifi,",
-            "Living in different time zones,",
-            "Sleeping under different stars.",
-            "",
-            "But love doesn't need a map.",
-            "It just needs a signal.",
-            "And you are my strongest connection."
-        ];
-
-        const box = document.getElementById('typewriter');
-        
-        async function start() {
-            const cursor = document.createElement('span');
-            cursor.className = 'cursor';
-            
-            for (let line of text) {
-                const p = document.createElement('div');
-                p.style.minHeight = "1.5em"; // Maintains height for empty lines
-                box.appendChild(p);
-                
-                for (let char of line) {
-                    p.innerHTML += char;
-                    p.appendChild(cursor);
-                    await new Promise(r => setTimeout(r, 60));
+        const text = ["SIGNAL STRENGTH", "", "Heartbeat icons on a screen,", "The closest I get to your skin.", "We are ghosts in the wires.", "The lag is a thief,", "Stealing your laughter.", "But I'd take a pixelated you", "Over a world without you."];
+        async function run() {
+            const b = document.getElementById('box');
+            const cur = document.createElement('span'); cur.className = 'cursor';
+            for (let l of text) {
+                const d = document.createElement('div'); d.style.minHeight = "1.5em";
+                b.appendChild(d);
+                for (let c of l) {
+                    d.textContent += c; d.appendChild(cur);
+                    await new Promise(r => setTimeout(r, 50));
                 }
-                await new Promise(r => setTimeout(r, 300));
+                await new Promise(r => setTimeout(r, 400));
             }
         }
-
         function rain() {
-            const e = document.createElement('div');
-            e.innerText = '🌷'; 
-            e.className = 'flower';
-            e.style.left = Math.random() * 95 + '%';
-            e.style.animationDuration = Math.random() * 2 + 3 + 's';
-            document.body.appendChild(e);
-            setTimeout(() => e.remove(), 5000);
+            const p = document.createElement('div'); p.innerHTML = '🌸'; p.className = 'petal';
+            p.style.left = Math.random() * 100 + '%';
+            p.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            document.body.appendChild(p);
+            setTimeout(() => p.remove(), 5000);
         }
-
-        window.onload = () => {
-            start();
-            setInterval(rain, 350);
-        };
+        window.onload = () => { run(); setInterval(rain, 300); };
     </script>
 </body>
 </html>
