@@ -2,50 +2,58 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Connection</title>
     <style>
         body {
             margin: 0;
-            padding: 20px;
-            height: 100vh;
+            padding: 0;
+            min-height: 100dvh;
             display: flex;
             justify-content: center;
             align-items: center;
-            background-color: #ffdae0; /* Solid soft pink */
-            font-family: 'Courier New', Courier, monospace; /* Digital/Typewriter font */
+            background-color: #ffdae0;
+            font-family: 'Courier New', Courier, monospace; /* Typewriter font */
             overflow: hidden;
             color: #333;
         }
 
         #typewriter {
-            font-size: 1.2rem;
-            line-height: 1.6;
-            width: 100%;
+            font-size: 1.1rem;
+            line-height: 1.5;
+            width: 90%;
             max-width: 600px;
             z-index: 10;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            padding: 20px;
         }
 
         .cursor {
             display: inline-block;
             width: 10px;
-            height: 1.2em;
+            height: 1em;
             background-color: #ff4d6d;
-            margin-left: 5px;
+            margin-left: 2px;
             animation: blink 0.8s infinite;
+            vertical-align: text-bottom;
         }
         @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
 
-        /* RAIN ANIMATION */
-        .rose {
-            position: absolute;
+        .flower {
+            position: fixed;
             top: -50px;
             font-size: 20px;
+            pointer-events: none;
             animation: fall linear forwards;
-            filter: blur(0.5px); /* Dreamy effect */
+            filter: blur(0.5px);
         }
         @keyframes fall {
             to { transform: translateY(110vh); }
+        }
+
+        @media (max-width: 480px) {
+            #typewriter { font-size: 0.95rem; }
         }
     </style>
 </head>
@@ -77,22 +85,22 @@
             
             for (let line of text) {
                 const p = document.createElement('div');
-                p.style.marginBottom = line === "" ? "20px" : "5px";
+                p.style.minHeight = "1.5em"; // Maintains height for empty lines
                 box.appendChild(p);
                 
                 for (let char of line) {
                     p.innerHTML += char;
                     p.appendChild(cursor);
-                    await new Promise(r => setTimeout(r, 60)); // Faster typing
+                    await new Promise(r => setTimeout(r, 60));
                 }
-                await new Promise(r => setTimeout(r, 400));
+                await new Promise(r => setTimeout(r, 300));
             }
         }
 
         function rain() {
             const e = document.createElement('div');
-            e.innerText = '🌷'; // Different flower (Tulip/Rose mix)
-            e.className = 'rose';
+            e.innerText = '🌷'; 
+            e.className = 'flower';
             e.style.left = Math.random() * 95 + '%';
             e.style.animationDuration = Math.random() * 2 + 3 + 's';
             document.body.appendChild(e);
@@ -101,7 +109,7 @@
 
         window.onload = () => {
             start();
-            setInterval(rain, 300);
+            setInterval(rain, 350);
         };
     </script>
 </body>
